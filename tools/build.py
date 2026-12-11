@@ -1,0 +1,61 @@
+"""Build the Korean exhibition and its deployment-specific search metadata."""
+import argparse
+import json
+import shutil
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument("--url", help="Public Pages base URL, including the repository path")
+parser.add_argument("--out", type=Path, default=ROOT)
+args = parser.parse_args()
+base = args.url.rstrip("/") + "/" if args.url else ""
+if base and (urlsplit(base).scheme not in ("http", "https") or not urlsplit(base).netloc
+             or urlsplit(base).query or urlsplit(base).fragment):
+    parser.error("--url requires an absolute site URL without query or fragment")
+out = args.out.resolve()
+out.mkdir(parents=True, exist_ok=True)
+if out != ROOT:
+    shutil.copytree(ROOT / "assets", out / "assets", dirs_exist_ok=True)
+layout = (ROOT / "templates/layout.html").read_text(encoding="utf-8")
+exhibits = json.loads((ROOT / "content/exhibits.json").read_text(encoding="utf-8"))
+paths = [""] + [item["slug"] + "/" for item in exhibits]
+
+
+def page_metadata(path):
+    if not base:
+        return ""
+    address = escape(base + path, quote=True)
+    return f'<link rel="canonical" href="{address}"><meta property="og:url" content="{address}">'
+
+
+for item in exhibits:
+    slug = item["slug"]
+    body = (ROOT / "templates" / f"{slug}.html").read_text(encoding="utf-8")
+    html = layout.format(title=escape(item["title"]), description=escape(item["description"]),
+                         metadata=page_metadata(slug + "/"), body=body)
+    target = out / slug / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html, encoding="utf-8")
+
+home = (ROOT / "templates/home.html").read_text(encoding="utf-8")
+search_terms = (ROOT / "content/search-terms.txt").read_text(encoding="utf-8").split()
+home = home.replace("{{search_terms}}", escape(", ".join(dict.fromkeys(search_terms)), quote=True))
+links = [f'<a href="./{item["slug"]}/">{escape(item["name"])} 전시관</a>' for item in exhibits]
+home = home.replace("<!-- pages-metadata -->", page_metadata(""))
+home = home.replace("<!-- exhibit-links -->", "\n        ".join(links))
+(out / "index.html").write_text(home, encoding="utf-8")
+(out / ".nojekyll").touch()
+robots = "User-agent: *\nAllow: /\n"
+if base:
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for path in paths:
+        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = base + path
+    ET.ElementTree(sitemap).write(out / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    robots += f"\nSitemap: {base}sitemap.xml\n"
+else:
+    (out / "sitemap.xml").unlink(missing_ok=True)
+(out / "robots.txt").write_text(robots, encoding="utf-8")
