@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://lk-exhibition.com/sitemap.xml
