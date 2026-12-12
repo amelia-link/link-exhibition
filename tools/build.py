@@ -12,7 +12,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--url", help="Public Pages base URL, including the repository path")
 parser.add_argument("--out", type=Path, default=ROOT)
 args = parser.parse_args()
-base = args.url.rstrip("/") + "/" if args.url else ""
+public_url = args.url
+if public_url is None and (ROOT / "CNAME").is_file():
+    domain = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
+    if domain:
+        public_url = f"https://{domain}"
+base = public_url.rstrip("/") + "/" if public_url else ""
 if base and (urlsplit(base).scheme not in ("http", "https") or not urlsplit(base).netloc
              or urlsplit(base).query or urlsplit(base).fragment):
     parser.error("--url requires an absolute site URL without query or fragment")
