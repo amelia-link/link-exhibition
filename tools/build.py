@@ -25,6 +25,8 @@ out = args.out.resolve()
 out.mkdir(parents=True, exist_ok=True)
 if out != ROOT:
     shutil.copytree(ROOT / "assets", out / "assets", dirs_exist_ok=True)
+    for verification_file in ROOT.glob("google*.html"):
+        shutil.copyfile(verification_file, out / verification_file.name)
 layout = (ROOT / "templates/layout.html").read_text(encoding="utf-8")
 exhibits = json.loads((ROOT / "content/exhibits.json").read_text(encoding="utf-8"))
 paths = [""] + [item["slug"] + "/" for item in exhibits]
