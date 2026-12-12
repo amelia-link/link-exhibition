@@ -51,8 +51,17 @@ for item in exhibits:
 home = (ROOT / "templates/home.html").read_text(encoding="utf-8")
 search_terms = (ROOT / "content/search-terms.txt").read_text(encoding="utf-8").split()
 home = home.replace("{{search_terms}}", escape(", ".join(dict.fromkeys(search_terms)), quote=True))
-links = [f'<a href="./{item["slug"]}/">{escape(item["name"])} 전시관</a>' for item in exhibits]
-home = home.replace("<!-- pages-metadata -->", page_metadata(""))
+links = []
+for item in exhibits:
+    label = item.get("link_label", item["name"] + " 전시관")
+    links.append(f'<a href="./{item["slug"]}/">{escape(label)}</a>')
+home_metadata = page_metadata("")
+if base:
+    website = {"@context": "https://schema.org", "@type": "WebSite",
+               "name": "링크벳", "alternateName": "LinkBET", "url": base}
+    website_json = json.dumps(website, ensure_ascii=False).replace("<", "\\u003c")
+    home_metadata += f'\n  <script type="application/ld+json">{website_json}</script>'
+home = home.replace("<!-- pages-metadata -->", home_metadata)
 home = home.replace("<!-- exhibit-links -->", "\n        ".join(links))
 (out / "index.html").write_text(home, encoding="utf-8")
 (out / ".nojekyll").touch()
