@@ -11,13 +11,26 @@ python tools/build.py
 python -m http.server 8080 --bind 127.0.0.1
 ~~~
 
-상세 페이지의 검색 제목과 요약은 `content/exhibits.json`, 홈과 각 상세 화면의 본문 및 공통 레이아웃은 `templates/`, 상세 화면의 스타일은 `assets/site.css`에서 편집하고 다시 빌드합니다. Pretendard는 jsDelivr에서 불러오며 연결이 어려운 환경에서는 시스템 글꼴을 사용합니다.
+종목별 가이드의 제목과 요약은 `content/exhibits.json`, 홍보관 안내 4개 페이지는 `content/information.json`에서 관리합니다. 본문과 레이아웃은 `templates/`, 하위 페이지 스타일은 `assets/site.css`에서 편집하고 다시 빌드합니다. 안내를 검토할 때만 `templates/home.html`과 `templates/information.html`의 검토일을 변경하고, 주요 변경을 `templates/notice.html`에 기록합니다.
+
+홈에 새 스타일이나 Tailwind 클래스를 추가하면 저장소 루트에서 아래 명령으로 CSS를 다시 생성해 함께 커밋합니다. 일반 빌드와 배포에는 Node.js가 필요하지 않습니다.
+
+~~~sh
+npx --yes tailwindcss@3.4.17 -c tools/tailwind.config.cjs -i tools/home.css -o assets/home.css --minify
+~~~
+
+한글은 시스템 글꼴을 사용합니다. 홈의 Cinzel과 Red Hat Mono 라틴 글꼴은 Fontsource에서, 아이콘은 Lucide에서 가져왔습니다. 해당 라이선스는 `assets/*-LICENSE.txt`에 있습니다. 홈 배경을 교체할 때는 원본에서 두 크기를 만듭니다.
+
+~~~sh
+cwebp -q 78 -m 6 assets/home-hero.jpg -o assets/home-hero.webp
+cwebp -resize 720 0 -q 76 -m 6 assets/home-hero.jpg -o assets/home-hero-mobile.webp
+~~~
 
 ## GitHub Pages 배포와 검색 테스트
 
 1. 저장소의 **Settings → Pages → Source**에서 **GitHub Actions**를 선택합니다.
 2. 프로젝트를 `main`에 푸시하거나 Actions에서 **Publish exhibition**을 실행합니다. 워크플로가 실제 Pages 주소로 canonical, og:url, sitemap.xml과 robots.txt를 생성합니다.
-3. 배포 후 홈과 세 상세 페이지를 열고 `배포주소/sitemap.xml`의 네 주소가 실제 페이지와 일치하는지 확인합니다.
+3. 배포 후 홈과 가이드 3개, 홍보관 안내 4개를 열고 `배포주소/sitemap.xml`의 8개 주소가 실제 페이지와 일치하는지 확인합니다.
 4. Search Console에 배포 주소를 URL 접두어 속성으로 등록하고 소유권을 확인합니다. HTML 메타 태그 인증을 사용한다면 제공된 태그를 `templates/home.html`의 head에 넣고 재배포합니다. 사이트맵 메뉴에서 sitemap.xml을 제출한 뒤 URL 검사로 색인 상태를 확인합니다.
 5. 실적 보고서에서 ‘링크벳’, ‘축구 경기 기록 읽기’ 등의 검색어와 해당 상세 페이지를 필터링합니다. 노출이 쌓이면 동일 기간 단위로 노출수, 클릭수, 평균 게재순위를 비교합니다.
 

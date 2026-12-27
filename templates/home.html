@@ -43,120 +43,28 @@
       ]
     }
   </script>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'surface': '#0D0F12',
-        'surface-container-low': '#15181E',
-        'surface-container': '#1B1F27',
-        'surface-container-high': '#242933',
-        'on-surface': '#F4F4F6',
-        'on-surface-variant': '#B4BAC6',
-        'primary': '#D4AF37',
-        'on-primary': '#0D0F12',
-        'primary-container': '#E5C453',
-        'on-primary-container': '#0D0F12',
-        'gold-surface': '#231E12',
-        'on-gold-surface': '#F5DE8A',
-        'outline-variant': '#2B313D',
-        'gold-outline': '#4D4020',
-        'status-active': '#10B981',
-        'status-active-container': '#0E3A29',
-        'on-status-active-container': '#A7F3D0',
-      },
-      borderRadius: {
-        'none': '0px',
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '56px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Cinzel"', 'sans-serif'],
-        'headline': ['"Cinzel"', 'sans-serif'],
-        'title': ['"Noto Sans KR"', 'sans-serif'],
-        'body': ['"Noto Sans KR"', 'sans-serif'],
-        'label': ['"Noto Sans KR"', 'sans-serif'],
-        'mono': ['"Red Hat Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'cubic-bezier(0.4, 0, 0.2, 1)',
-      },
-    },
-  },
-};
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
+  <link rel="stylesheet" href="./assets/home.css">
   <!-- pages-metadata -->
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
   <div class="min-h-screen flex flex-col">
 
     <!-- Top Navigation Bar -->
-    <header class="w-full border-b border-outline-variant bg-surface-container-low sticky top-0 z-40">
+    <header class="w-full border-b border-outline-variant bg-surface-container-low md:sticky top-0 z-40">
       <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
         <a href="#top" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-primary text-on-primary font-headline text-title-lg">L</span>
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary font-headline text-title-lg">L</span>
           <div class="flex items-baseline gap-2">
             <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-wide">LinkBET</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary hidden sm:inline">OFFICIAL CASINO HUB</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary hidden sm:inline">링크벳 홍보관</span>
           </div>
         </a>
 
+        <a href="./about/" class="text-label-lg text-primary md:hidden">홍보관 소개 →</a>
         <nav aria-label="주요 섹션 이동" class="hidden md:flex items-center">
           <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex items-center gap-8">
             <li>
-              <a href="#domains" aria-current="page" class="font-label text-label-lg text-primary hover:text-primary-container transition-colors duration-state-change">
+              <a href="#domains" class="font-label text-label-lg text-primary hover:text-primary-container transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">공식 도메인</span>
               </a>
             </li>
@@ -181,7 +89,7 @@ globalThis.tailwind.config = {
         <div class="flex items-center gap-3 w-full sm:w-auto">
           <label for="domain-search" class="sr-only">도메인 검색</label>
           <div class="relative flex-1 sm:w-56">
-            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <svg class="icon text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"><use href="./assets/icons.svg#search"/></svg>
             <input id="domain-search" type="search" placeholder="도메인 주소 검색..." class="w-full rounded-full bg-surface border border-outline-variant pl-9 pr-4 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
           </div>
         </div>
@@ -190,41 +98,48 @@ globalThis.tailwind.config = {
 
     <!-- VIP Casino Hero Banner -->
     <section id="top" class="relative w-full border-b border-outline-variant overflow-hidden bg-surface-container-low">
-      <img src="./assets/home-hero.jpg" alt="어두운 옵시디언과 샴페인 골드 톤의 VIP 카지노 라운지" class="absolute inset-0 w-full h-full object-cover opacity-45">
-      <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/90 to-surface/55" aria-hidden="true"></div>
+      <picture>
+        <source media="(max-width: 639px)" srcset="./assets/home-hero-mobile.webp">
+        <img src="./assets/home-hero.webp" width="1376" height="768" fetchpriority="high" alt="" class="absolute inset-0 w-full h-full object-cover opacity-[.45]">
+      </picture>
+      <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/90 to-surface/[.55]" aria-hidden="true"></div>
 
       <div class="relative max-w-6xl mx-auto px-6 py-14 lg:py-20">
         <div class="max-w-2xl flex flex-col items-start gap-5">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-status-active-container text-on-status-active-container px-3 py-1 font-label text-label-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-status-active" aria-hidden="true"></span>
-              <span data-design-text-token="label-sm">24시간 정상 접속 운영 중</span>
-            </span>
+            <a href="./notice/" class="rounded-full bg-surface-container border border-outline-variant px-3 py-1 text-label-sm text-on-surface-variant hover:text-primary">
+              홍보관 안내 검토 · <time datetime="2026-12-28">2026.12.28</time>
+            </a>
             <span class="inline-flex items-center rounded-full bg-gold-surface text-on-gold-surface border border-gold-outline px-3 py-1 font-label text-label-sm">
-              <span data-design-text-token="label-sm">가입코드 VIP53 · 신규 정착지원금 100만원</span>
+              <span data-design-text-token="label-sm">가입코드 VIP53 · 신규 정착지원금 최대 100만원</span>
             </span>
           </div>
 
-          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile max-[350px]:text-[26px] lg:text-display-lg text-on-surface break-keep text-balance">
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface break-keep text-balance">
             링크벳 (LinkBET)<br>공식 사이트 및 이용 안내
           </h1>
 
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose break-keep text-pretty">
-            링크벳은 스포츠, 라이브 카지노, 슬롯을 제공하는 서비스입니다. <strong class="text-on-surface font-semibold">링크평생.com</strong>은 링크벳의 접속 주소가 바뀌어도 사용할 수 있는 한글 주소입니다.
-            이 홍보관에서 <span class="whitespace-nowrap">‘공식 사이트 입장’을</span> 누르면 <span class="inline-block">https://lk-6666.com/?code=VIP53</span>으로 이동합니다.
+            <strong class="text-on-surface">lk-exhibition.com</strong>은 링크벳의 접속 주소와 이용 방법을 안내하는 홍보관입니다.
+            <strong class="text-on-surface">링크평생.com</strong>은 다시 방문할 때 쓰는 한글 고정 주소입니다.
+            ‘공식 사이트 입장’은 가입코드가 포함된 외부 홍보 링크입니다.
+            <span class="block text-on-gold-surface mt-1">https://lk-6666.com/?code=VIP53</span>
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="https://lk-6666.com/?code=VIP53" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <a href="https://lk-6666.com/?code=VIP53" target="_blank" rel="sponsored noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               <span data-design-text-token="label-lg">공식 사이트 입장</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              <svg class="icon text-[18px]" aria-hidden="true"><use href="./assets/icons.svg#external-link"/></svg>
             </a>
 
             <a href="https://t.me/LinkBet_CS" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-surface-container text-on-surface border border-outline-variant px-5 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <svg class="icon text-[18px]" aria-hidden="true"><use href="./assets/icons.svg#send"/></svg>
               <span data-design-text-token="label-lg">공식 텔레그램 @LinkBet_CS</span>
             </a>
           </div>
+          <nav aria-label="홍보관 바로가기" class="flex flex-wrap gap-x-5 gap-y-2 text-label-lg text-on-gold-surface [&_a:hover]:underline">
+            <!-- info-links -->
+          </nav>
         </div>
       </div>
     </section>
@@ -247,7 +162,7 @@ globalThis.tailwind.config = {
                   <span data-design-text-token="label-sm">1</span>
                 </span>
               </div>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">공식 평생 도메인 · HTTPS 보안 검증 완료</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">이동 후 주소창에서 도메인을 확인하세요.</span>
             </div>
 
             <div id="domain-list" class="flex flex-col gap-4">
@@ -257,12 +172,8 @@ globalThis.tailwind.config = {
                   <div class="flex flex-col gap-3">
                     <div class="flex flex-wrap items-center gap-2">
                       <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-surface text-on-gold-surface border border-gold-outline px-3 py-0.5 font-label text-label-sm">
-                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
-                        <span data-design-text-token="label-sm">VIP 공식 평생 도메인</span>
-                      </span>
-                      <span class="inline-flex items-center gap-1.5 rounded-full bg-status-active-container text-on-status-active-container px-2.5 py-0.5 font-label text-label-sm">
-                        <span class="w-1.5 h-1.5 rounded-full bg-status-active" aria-hidden="true"></span>
-                        <span data-design-text-token="label-sm">정상 접속</span>
+                        <svg class="icon text-[14px]" aria-hidden="true"><use href="./assets/icons.svg#globe"/></svg>
+                        <span data-design-text-token="label-sm">한글 고정 주소</span>
                       </span>
                     </div>
 
@@ -273,35 +184,26 @@ globalThis.tailwind.config = {
                     </div>
 
                     <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-balance">
-                      링크벳(LinkBET)에 다시 방문하려면 링크평생.com을 즐겨찾기에 저장하세요. ‘주소 복사’를 누르면 다른 브라우저에서도 주소를 붙여 넣어 접속할 수 있습니다.
+                      ‘주소 복사’는 링크평생.com을 복사합니다. ‘공식 카지노 입장’은 가입코드 VIP53이 포함된 lk-6666.com 홍보 링크를 엽니다.
                     </p>
                   </div>
 
                   <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
                     <button type="button" data-copy-url="https://링크평생.com" class="copy-btn inline-flex items-center justify-center gap-1.5 rounded-full bg-surface-container text-on-surface border border-outline-variant px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                      <svg class="icon text-[16px]" aria-hidden="true"><use href="./assets/icons.svg#copy"/></svg>
                       <span data-design-text-token="label-lg">주소 복사</span>
                     </button>
-                    <a href="https://lk-6666.com/?code=VIP53" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <a href="https://lk-6666.com/?code=VIP53" target="_blank" rel="sponsored noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                       <span data-design-text-token="label-lg">공식 카지노 입장</span>
-                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                      <svg class="icon text-[16px]" aria-hidden="true"><use href="./assets/icons.svg#external-link"/></svg>
                     </a>
                   </div>
                 </div>
 
                 <div class="pt-4 border-t border-gold-outline/60 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">lock</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">SSL 256-bit 보안 암호화</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">sync</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">24시간 최신 주소 자동 연동</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">workspace_premium</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">정품 카지노 · 스포츠 통합 접속</span>
-                  </div>
+                  <a class="text-label-lg text-on-gold-surface hover:underline" href="./about/">주소별 용도 확인 →</a>
+                  <a class="text-label-lg text-on-gold-surface hover:underline" href="./support/">접속 오류 문의 →</a>
+                  <a class="text-label-lg text-on-gold-surface hover:underline" href="./security/">사칭 사이트 구별법 →</a>
                 </div>
               </article>
             </div>
@@ -326,7 +228,7 @@ globalThis.tailwind.config = {
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">가입코드</span>
                 <span data-design-text-token="title-lg" class="font-mono text-title-lg text-primary tracking-wider">VIP53</span>
                 <button type="button" data-copy-url="VIP53" class="copy-btn inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-sm transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+                  <svg class="icon text-[14px]" aria-hidden="true"><use href="./assets/icons.svg#copy"/></svg>
                   <span data-design-text-token="label-sm">코드 복사</span>
                 </button>
               </div>
@@ -379,17 +281,17 @@ globalThis.tailwind.config = {
             <!-- Banking & Fair-Play Policy Strip -->
             <div class="pt-4 border-t border-gold-outline/60 grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="flex items-start gap-2.5">
-                <span class="material-symbols-outlined text-[18px] text-status-active mt-0.5 shrink-0" aria-hidden="true">account_balance</span>
+                <svg class="icon text-[18px] text-status-active mt-0.5 shrink-0" aria-hidden="true"><use href="./assets/icons.svg#landmark"/></svg>
                 <div class="flex flex-col gap-0.5">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">다양한 입금 방식 · 신속 입출금</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">은행 점검 시간 외 전 시간 입출금 가능</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">이벤트 참여 전 확인 사항</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">적용 기간과 대상, 지급 한도를 이벤트 상세 조건에서 확인하세요.</span>
                 </div>
               </div>
               <div class="flex items-start gap-2.5">
-                <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">gavel</span>
+                <svg class="icon text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true"><use href="./assets/icons.svg#gavel"/></svg>
                 <div class="flex flex-col gap-0.5">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">클린 공정 운영 원칙</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">양방 · 통협팀 적발 시 전액 몰수 및 강력 대응</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">이용 시 주의사항</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">이용 연령과 지역별 제한을 확인하세요. 금전적 손실이 발생할 수 있습니다.</span>
                 </div>
               </div>
             </div>
@@ -402,14 +304,14 @@ globalThis.tailwind.config = {
                 링크벳 주요 게임 라인업
               </h2>
               <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
-                단일 지갑 통합 시스템으로 라이브 카지노부터 글로벌 스포츠 배당까지 지연 없이 이용할 수 있습니다.
+                카지노, 슬롯, 스포츠를 선택하면 각 종목의 용어와 예시를 볼 수 있습니다.
               </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
               <div class="h-full rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-2">
-                  <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">casino</span>
+                  <svg class="icon text-[24px] text-primary" aria-hidden="true"><use href="./assets/icons.svg#dices"/></svg>
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface"><a href="./casino/" class="hover:text-primary transition-colors duration-state-change">라이브 카지노 <span aria-hidden="true" class="text-primary">→</span></a></h3>
                   <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">에볼루션 게이밍 · 스피드 바카라 · 블랙잭 실시간 딜러 테이블</p>
                 </div>
@@ -418,29 +320,29 @@ globalThis.tailwind.config = {
 
               <div class="h-full rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-2">
-                  <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">stars</span>
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface"><a href="./slots/" class="hover:text-primary transition-colors duration-state-change">정품 슬롯 <span aria-hidden="true" class="text-primary">→</span></a></h3>
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">프라그마틱 플레이 · 잭팟 슬롯 및 인기 신작 1,000여 종 제공</p>
+                  <svg class="icon text-[24px] text-primary" aria-hidden="true"><use href="./assets/icons.svg#star"/></svg>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface"><a href="./slots/" class="hover:text-primary transition-colors duration-state-change">슬롯 <span aria-hidden="true" class="text-primary">→</span></a></h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">와일드와 스캐터의 차이 및 5×3 배열 예시</p>
                 </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">공식 API 정품 연동</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">릴 · 심벌 · 페이라인</span>
               </div>
 
               <div class="h-full rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-2">
-                  <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">sports_soccer</span>
+                  <svg class="icon text-[24px] text-primary" aria-hidden="true"><use href="./assets/icons.svg#volleyball"/></svg>
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface"><a href="./sports/" class="hover:text-primary transition-colors duration-state-change">스포츠 · 라이브 <span aria-hidden="true" class="text-primary">→</span></a></h3>
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">해외형 최고 배당률 · 축구/농구/야구 실시간 인플레이 배팅</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">축구 경기의 전반과 최종 스코어, 점유율과 유효 슈팅</p>
                 </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">실시간 배당 업데이트</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">HT · FT 기록 해설</span>
               </div>
 
               <div class="h-full rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-2">
-                  <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">stadium</span>
+                  <svg class="icon text-[24px] text-primary" aria-hidden="true"><use href="./assets/icons.svg#trophy"/></svg>
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface break-keep text-balance">BET 365 가상스포츠</h3>
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">글로벌 가상 축구 · 농구 24시간 실시간 경기</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">가상 축구 · 농구 경기</p>
                 </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">365일 실시간 가상 경기</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">가상스포츠</span>
               </div>
             </div>
           </section>
@@ -455,7 +357,7 @@ globalThis.tailwind.config = {
               <details class="group py-5" open>
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">링크벳 홍보관과 공식 사이트는 어떻게 다른가요?</span>
-                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  <svg class="icon text-[20px] text-on-surface-variant transition-transform group-open:rotate-180" aria-hidden="true"><use href="./assets/icons.svg#chevron-down"/></svg>
                 </summary>
                 <div class="pt-3 pr-8">
                   <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
@@ -467,7 +369,7 @@ globalThis.tailwind.config = {
               <details class="group py-5">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">기존 접속 주소가 열리지 않으면 어떻게 하나요?</span>
-                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  <svg class="icon text-[20px] text-on-surface-variant transition-transform group-open:rotate-180" aria-hidden="true"><use href="./assets/icons.svg#chevron-down"/></svg>
                 </summary>
                 <div class="pt-3 pr-8">
                   <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
@@ -479,7 +381,7 @@ globalThis.tailwind.config = {
               <details class="group py-5">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">링크벳 고객센터를 사칭하는 계정은 어떻게 구별하나요?</span>
-                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  <svg class="icon text-[20px] text-on-surface-variant transition-transform group-open:rotate-180" aria-hidden="true"><use href="./assets/icons.svg#chevron-down"/></svg>
                 </summary>
                 <div class="pt-3 pr-8">
                   <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
@@ -496,33 +398,30 @@ globalThis.tailwind.config = {
           <!-- VIP Official Domain Quick Card -->
           <div class="rounded-md bg-gold-surface border border-gold-outline p-5 flex flex-col gap-4">
             <div class="flex items-center justify-between border-b border-gold-outline pb-3">
-              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">공식 평생 도메인</h3>
-              <span class="inline-flex items-center gap-1 rounded-full bg-status-active-container text-on-status-active-container px-2.5 py-0.5 font-label text-label-sm">
-                <span class="w-1.5 h-1.5 rounded-full bg-status-active" aria-hidden="true"></span>
-                <span data-design-text-token="label-sm">정상</span>
-              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">한글 고정 주소</h3>
             </div>
 
-            <div class="rounded-DEFAULT bg-surface border border-gold-outline px-3 py-2.5 flex items-center justify-between gap-2">
+            <div class="rounded bg-surface border border-gold-outline px-3 py-2.5 flex items-center justify-between gap-2">
               <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">링크평생.com</span>
-              <button type="button" data-copy-url="https://링크평생.com" class="copy-btn font-label text-label-sm text-on-surface-variant hover:text-on-surface underline underline-offset-2">
+              <button type="button" data-copy-url="https://링크평생.com" aria-label="한글 주소 복사" class="copy-btn font-label text-label-sm text-on-surface-variant hover:text-on-surface underline underline-offset-2">
                 <span data-design-text-token="label-sm">복사</span>
               </button>
             </div>
 
-            <div class="rounded-DEFAULT bg-surface border border-gold-outline px-3 py-2.5 flex items-center justify-between gap-2">
+            <div class="rounded bg-surface border border-gold-outline px-3 py-2.5 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">가입코드</span>
                 <span data-design-text-token="mono-md" class="font-mono text-mono-md font-bold text-primary">VIP53</span>
               </div>
-              <button type="button" data-copy-url="VIP53" class="copy-btn font-label text-label-sm text-on-surface-variant hover:text-on-surface underline underline-offset-2">
+              <button type="button" data-copy-url="VIP53" aria-label="가입코드 복사" class="copy-btn font-label text-label-sm text-on-surface-variant hover:text-on-surface underline underline-offset-2">
                 <span data-design-text-token="label-sm">복사</span>
               </button>
             </div>
 
-            <a href="https://lk-6666.com/?code=VIP53" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <p class="text-label-sm text-on-surface-variant">외부 홍보 링크 · lk-6666.com (VIP53)</p>
+            <a href="https://lk-6666.com/?code=VIP53" target="_blank" rel="sponsored noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               <span data-design-text-token="label-lg">공식 사이트 바로가기</span>
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              <svg class="icon text-[16px]" aria-hidden="true"><use href="./assets/icons.svg#external-link"/></svg>
             </a>
           </div>
 
@@ -530,33 +429,22 @@ globalThis.tailwind.config = {
           <div class="rounded-md bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4">
             <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">공식 고객지원 · 보안</h3>
             <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
-              실시간 공지사항 및 VIP 문의는 링크벳 공식 텔레그램 채널을 이용해 주세요.
+              문의 전 텔레그램 프로필의 사용자명을 확인하세요. 비밀번호와 인증번호는 보내지 마세요.
             </p>
 
-            <a href="https://t.me/LinkBet_CS" target="_blank" rel="noopener noreferrer" class="rounded-DEFAULT bg-surface border border-outline-variant px-3 py-2.5 flex items-center justify-between gap-2 transition-colors duration-state-change hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <a href="https://t.me/LinkBet_CS" target="_blank" rel="noopener noreferrer" class="rounded bg-surface border border-outline-variant px-3 py-2.5 flex items-center justify-between gap-2 transition-colors duration-state-change hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">@LinkBet_CS</span>
-              <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">open_in_new</span>
+              <svg class="icon text-[16px] text-on-surface-variant" aria-hidden="true"><use href="./assets/icons.svg#external-link"/></svg>
             </a>
 
-            <ul class="divide-y divide-outline-variant">
-              <li class="py-2.5 flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px] text-status-active" aria-hidden="true">verified_user</span>
-                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">공식 도메인 SSL 보안 적용</span>
-              </li>
-              <li class="py-2.5 flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px] text-status-active" aria-hidden="true">travel_explore</span>
-                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">JSON-LD 검색 스키마 포함</span>
-              </li>
-              <li class="py-2.5 flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[18px] text-status-active" aria-hidden="true">bolt</span>
-                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">정적 HTML 초고속 로딩</span>
-              </li>
-            </ul>
+            <nav aria-label="홍보관 이용 안내" class="flex flex-col gap-3 pt-4 border-t border-outline-variant text-body-md text-on-surface-variant [&_a:hover]:text-primary">
+              <!-- info-links -->
+            </nav>
           </div>
 
           <!-- Pinned Primary Sidebar CTA -->
           <a href="https://t.me/LinkBet_CS" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-surface-container text-on-surface border border-gold-outline px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-gold-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">send</span>
+            <svg class="icon text-[18px] text-primary" aria-hidden="true"><use href="./assets/icons.svg#send"/></svg>
             <span data-design-text-token="label-lg">텔레그램 공식 상담 연결</span>
           </a>
         </aside>
@@ -572,16 +460,16 @@ globalThis.tailwind.config = {
       <div class="max-w-6xl mx-auto px-6 pt-12 pb-24">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-outline-variant">
           <div class="flex flex-col gap-2">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">공식 평생 도메인</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">한글 고정 주소</span>
             <ul class="flex flex-col gap-1.5">
               <li><a href="https://링크평생.com" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-md text-primary hover:underline">https://링크평생.com</a></li>
-              <li><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">링크벳 공식 홈페이지 자동 연결</span></li>
+              <li><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">링크벳 재방문용 주소</span></li>
             </ul>
           </div>
           <div class="flex flex-col gap-2">
             <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">주요 서비스</span>
             <ul class="flex flex-col gap-1.5">
-              <li><a href="#categories" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">라이브 카지노 · 정품 슬롯</a></li>
+              <li><a href="#categories" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">라이브 카지노 · 슬롯</a></li>
               <li><a href="#events" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">가입코드 VIP53 · 신규 이벤트 안내</a></li>
             </ul>
           </div>
@@ -589,21 +477,21 @@ globalThis.tailwind.config = {
             <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">고객지원</span>
             <ul class="flex flex-col gap-1.5">
               <li><a href="https://t.me/LinkBet_CS" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">@LinkBet_CS (텔레그램)</a></li>
-              <li><a href="#faq" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">사칭 사이트 주의사항</a></li>
+              <li><a href="./security/" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">사칭 사이트 주의사항</a></li>
             </ul>
           </div>
         </div>
 
         <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Copyright © LinkBET. All rights reserved.</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">카지노 · 스포츠 이용 안내</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">링크벳 홍보관 · lk-exhibition.com</span>
         </div>
       </div>
     </footer>
 
     <!-- Copy Confirmation Toast -->
     <div id="copy-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-3 font-label text-label-lg">
-      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+      <svg class="icon text-[18px]" aria-hidden="true"><use href="./assets/icons.svg#circle-check"/></svg>
       <span id="copy-toast-text" data-design-text-token="label-lg">주소가 복사되었습니다.</span>
     </div>
   </div>

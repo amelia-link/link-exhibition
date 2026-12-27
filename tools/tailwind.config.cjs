@@ -1,0 +1,77 @@
+const systemFonts = ['system-ui', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'sans-serif'];
+
+module.exports = {
+  content: ['./templates/home.html'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0D0F12',
+        'surface-container-low': '#15181E',
+        'surface-container': '#1B1F27',
+        'surface-container-high': '#242933',
+        'on-surface': '#F4F4F6',
+        'on-surface-variant': '#B4BAC6',
+        'primary': '#D4AF37',
+        'on-primary': '#0D0F12',
+        'primary-container': '#E5C453',
+        'on-primary-container': '#0D0F12',
+        'gold-surface': '#231E12',
+        'on-gold-surface': '#F5DE8A',
+        'outline-variant': '#2B313D',
+        'gold-outline': '#4D4020',
+        'status-active': '#10B981',
+        'status-active-container': '#0E3A29',
+        'on-status-active-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['Cinzel', ...systemFonts],
+        'headline': ['Cinzel', ...systemFonts],
+        'title': systemFonts,
+        'body': systemFonts,
+        'label': systemFonts,
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};

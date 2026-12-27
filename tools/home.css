@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: Cinzel;
+  src: url("./cinzel-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Mono";
+  src: url("./red-hat-mono-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+html { scroll-padding-top: 9rem; }
+body { word-break: keep-all; overflow-wrap: anywhere; }
+.icon { width: 1em; height: 1em; flex-shrink: 0; }
+a:focus-visible, button:focus-visible { outline: 2px solid #d4af37; outline-offset: 3px; }
+@media (max-width: 639px) {
+  #top { scroll-margin-top: 1rem; }
+  #top h1 { font-size: clamp(23px, 7.3vw, 30px); line-height: 1.35; }
+  #top nav { justify-content: space-between; gap: 6px; width: 100%; }
+  #top nav a { padding: 8px 0; }
+  #domain-list article, #events { padding: 16px; }
+  #copy-toast { max-width: calc(100vw - 48px); }
+}

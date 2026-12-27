@@ -29,7 +29,18 @@ if out != ROOT:
         shutil.copyfile(verification_file, out / verification_file.name)
 layout = (ROOT / "templates/layout.html").read_text(encoding="utf-8")
 exhibits = json.loads((ROOT / "content/exhibits.json").read_text(encoding="utf-8"))
-paths = [""] + [item["slug"] + "/" for item in exhibits]
+information = json.loads((ROOT / "content/information.json").read_text(encoding="utf-8"))
+info_layout = (ROOT / "templates/information.html").read_text(encoding="utf-8")
+pages = exhibits + information
+paths = [""] + [item["slug"] + "/" for item in pages]
+
+
+def info_links(prefix, current=None):
+    links = []
+    for item in information:
+        active = ' aria-current="page"' if item["slug"] == current else ""
+        links.append(f'<a href="{prefix}/{item["slug"]}/"{active}>{escape(item["name"])}</a>')
+    return "\n".join(links)
 
 
 def page_metadata(path):
@@ -39,9 +50,14 @@ def page_metadata(path):
     return f'<link rel="canonical" href="{address}"><meta property="og:url" content="{address}">'
 
 
-for item in exhibits:
+for item in pages:
     slug = item["slug"]
     body = (ROOT / "templates" / f"{slug}.html").read_text(encoding="utf-8")
+    if item in information:
+        body = info_layout.format(heading=escape(item["heading"]), navigation=info_links("..", slug),
+                                  body=body)
+    else:
+        body = body.replace("<!-- info-links -->", info_links(".."))
     html = layout.format(title=escape(item["title"]), description=escape(item["description"]),
                          metadata=page_metadata(slug + "/"), body=body)
     target = out / slug / "index.html"
@@ -62,6 +78,7 @@ if base:
     website_json = json.dumps(website, ensure_ascii=False).replace("<", "\\u003c")
     home_metadata += f'\n  <script type="application/ld+json">{website_json}</script>'
 home = home.replace("<!-- pages-metadata -->", home_metadata)
+home = home.replace("<!-- info-links -->", info_links("."))
 home = home.replace("<!-- exhibit-links -->", "\n        ".join(links))
 (out / "index.html").write_text(home, encoding="utf-8")
 (out / ".nojekyll").touch()
